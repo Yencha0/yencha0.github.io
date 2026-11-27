@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Yami Kitsuro — นักพัฒนา Python / AI และเกม · ClipStudio, ผู้ช่วย AI เซระ, เกม Godot, BoneRig">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Yami Kitsuro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: a desk at night — one lamp lights the hero; below it, each project is a print laid out under the same warm light */
+:root{
+  color-scheme: dark;
+  --night:#0a0e18;      /* room in shadow */
+  --wall:#111727;       /* surfaces away from the lamp */
+  --edge:#232b40;       /* hairlines, frames */
+  --lamp:#ffb45e;       /* bulb, accent */
+  --glow:255,176,92;    /* lamp light as rgb for gradients */
+  --paper:#f1e7d6;      /* text under the lamp */
+  --dim:#9097ab;        /* text in shadow */
+  --sera:#b996ff;       /* Sera's flame, channel colour */
+  --moon:150,175,255;   /* light when the lamp is off */
+  --display:"Kanit","IBM Plex Sans Thai",system-ui,sans-serif;
+  --body:"IBM Plex Sans Thai",system-ui,sans-serif;
+  --measure:64ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--night);color:var(--paper);font:17px/1.7 var(--body);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--lamp);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto}
+[data-en]{display:none}
+html[lang="en"] [data-th]{display:none}
+html[lang="en"] [data-en]{display:revert}
+
+/* ---------- top */
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px;position:relative;z-index:3}
+.brand{font:700 18px/1 var(--display);letter-spacing:.01em;color:var(--paper)}
+.lang{display:flex;border:1px solid var(--edge);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--dim);font:500 14px var(--body);padding:5px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--paper);color:var(--night)}
+
+/* ---------- hero: the lamp */
+.hero{position:relative;padding-block:56px 88px;isolation:isolate}
+.hero::before{ /* pool of lamp light */
+  content:"";position:absolute;z-index:-1;inset:-120px -40vw -40px -40vw;pointer-events:none;transition:opacity .6s;
+  -webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent);
+  background:
+    radial-gradient(ellipse 34% 58% at 74% 14%, rgba(var(--glow),.30), rgba(var(--glow),.10) 45%, transparent 72%),
+    conic-gradient(from 196deg at 74% 9%, transparent 0deg, rgba(var(--glow),.09) 14deg, rgba(var(--glow),.13) 34deg, rgba(var(--glow),.09) 54deg, transparent 68deg);
+}
+.hero::after{ /* moonlight, shown when the lamp is off */
+  content:"";position:absolute;z-index:-1;inset:-120px -40vw -40px -40vw;pointer-events:none;opacity:0;transition:opacity .6s;
+  -webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent);
+  background:radial-gradient(ellipse 40% 60% at 15% 0%, rgba(var(--moon),.16), transparent 70%);
+}
+html.off .hero::before{opacity:0}
+html.off .hero::after{opacity:1}
+html.off .hero h1{color:#c9cfe6}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:end}
+.hero h1{font:800 clamp(38px,6vw,72px)/1.08 var(--display);letter-spacing:-.01em;margin:0 0 22px;text-wrap:balance;transition:color .6s;
+  text-shadow:0 0 40px rgba(var(--glow),.18)}
+.hero p{color:var(--dim);max-width:46ch;margin:0 0 30px;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;text-decoration:none;font:600 15px var(--body)}
+.btn.primary{background:var(--lamp);color:#24170a}
+.btn.ghost{border:1px solid var(--edge);color:var(--paper)}
+
+/* the lamp itself */
+.desk{position:relative;height:340px}
+.lamp{position:absolute;right:18%;top:-40px;width:150px;height:300px;border:0;background:none;padding:0;cursor:pointer}
+.lamp .arm{position:absolute;left:72px;top:0;width:4px;height:120px;background:#3a4260;border-radius:2px}
+.lamp .shade{position:absolute;left:20px;top:110px;width:110px;height:62px;background:linear-gradient(#2c3450,#1b2134);
+  clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);}
+.lamp .bulb{position:absolute;left:55px;top:160px;width:40px;height:18px;border-radius:0 0 40px 40px;background:var(--lamp);
+  box-shadow:0 0 30px 10px rgba(var(--glow),.55),0 0 90px 30px rgba(var(--glow),.25);transition:background .4s,box-shadow .4s}
+html.off .lamp .bulb{background:#3b3a3a;box-shadow:none}
+.lamp .hint{position:absolute;left:0;right:0;top:190px;text-align:center;font-size:12px;color:var(--dim)}
+.sera{position:absolute;left:4%;bottom:0;width:150px;filter:drop-shadow(0 0 18px rgba(185,150,255,.45))}
+.sera img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){ .sera{animation:bob 3.6s ease-in-out infinite} }
+@keyframes bob{50%{transform:translateY(-10px)}}
+.sera-say{position:absolute;left:calc(4% + 70px);bottom:235px;background:var(--wall);border:1px solid var(--edge);border-radius:12px 12px 12px 2px;
+  padding:6px 12px;font-size:13px;color:var(--paper);white-space:nowrap}
+
+/* ---------- sections */
+section{padding-block:72px;border-top:1px solid var(--edge)}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+section h2{font:700 32px/1.2 var(--display);margin:0}
+.lead{color:var(--dim);max-width:var(--measure);margin:0 0 40px}
+
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:44px;padding-block:44px;align-items:start}
+.project + .project{border-top:1px dashed var(--edge)}
+.project h3{font:700 26px/1.25 var(--display);margin:0 0 4px}
+.kind{color:var(--lamp);font-size:15px;margin:0 0 16px}
+.project p{margin:0 0 14px;max-width:var(--measure)}
+.project ul{margin:0 0 18px;padding-left:1.1em}
+.project li{margin:0 0 8px}
+.project li::marker{color:var(--lamp)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important;margin:0!important}
+.stack li{font-size:13px;border:1px solid var(--edge);border-radius:6px;padding:1px 9px;color:var(--dim);margin:0!important}
+
+/* prints under the lamp */
+.shots{display:grid;gap:14px;min-width:0}
+.shot{margin:0;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--edge);cursor:zoom-in;
+  box-shadow:0 -18px 60px -30px rgba(var(--glow),.45),0 18px 40px -20px #000}
+.shot figcaption{font-size:13px;color:var(--dim);margin-top:6px}
+.pair{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.sprite{width:128px;height:128px;background:url(img/fox-walk-e.png) 0 0/768px 128px no-repeat;image-rendering:pixelated}
+@media (prefers-reduced-motion:no-preference){ .sprite{animation:walk .8s steps(6) infinite} }
+@keyframes walk{to{background-position:-768px 0}}
+.foxrow{display:flex;align-items:center;gap:14px;border:1px solid var(--edge);border-radius:10px;padding:8px 14px;background:var(--wall)}
+.foxrow p{margin:0;font-size:14px;color:var(--dim)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 40px}
+.skills h3{font:600 17px var(--display);margin:0 0 8px;color:var(--lamp)}
+.skills ul{margin:0;padding:0;list-style:none;color:var(--dim)}
+.skills li{padding:3px 0}
+.how{max-width:var(--measure)}
+.how p{margin:0 0 14px}
+
+footer{padding-block:72px 96px;border-top:1px solid var(--edge)}
+footer h2{font:700 32px var(--display);margin:0 0 8px}
+footer p{color:var(--dim);margin:0 0 22px;max-width:var(--measure)}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw)}
+dialog::backdrop{background:rgba(5,7,12,.88)}
+dialog img{display:block;max-width:100%;max-height:88vh;border-radius:8px}
+dialog button{position:absolute;top:8px;right:8px;background:var(--wall);color:var(--paper);border:1px solid var(--edge);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
+
+@media (max-width:860px){
+  .hero-grid,.project{grid-template-columns:1fr}
+  .desk{height:260px;order:-1}
+  .lamp{right:6%;transform:scale(.85);transform-origin:top right}
+  .hero{padding-block:16px 56px}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .pair{grid-template-columns:1fr}
+  .sera{width:110px}
+  .sera-say{left:60px;bottom:170px}
+}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">Yami Kitsuro</div>
+  <div class="lang" role="group" aria-label="ภาษา / Language">
+    <button type="button" data-lang="th" aria-pressed="true">ไทย</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1><span data-th>ผมสร้างเครื่องมือที่ใช้จริงทุกคืนในไลฟ์ของตัวเอง</span><span data-en>I build the tools I use every night on my own streams</span></h1>
+      <p data-th>นักพัฒนาที่เรียนเองทั้งหมด ทำผู้ช่วย AI พูดไทย ชุดแอปตัดคลิปอัตโนมัติ แอปมือถือ และเกม ทุกชิ้นต่อกันเป็นระบบเดียว ตั้งแต่ไลฟ์จบจนคลิปขึ้น YouTube</p>
+      <p data-en>Self-taught developer. A Thai-speaking AI companion, an automatic clip-editing suite, a phone app and games, all wired into one system that takes a stream from live to a finished YouTube upload.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work"><span data-th>ดูผลงาน</span><span data-en>See the work</span></a>
+        <a class="btn ghost" href="#contact"><span data-th>ติดต่อ</span><span data-en>Contact</span></a>
+      </div>
+    </div>
+    <div class="desk" aria-hidden="false">
+      <button class="lamp" id="lamp" type="button" aria-pressed="true" aria-label="เปิด/ปิดโคมไฟ · lamp on/off">
+        <span class="arm"></span><span class="shade"></span><span class="bulb"></span>
+        <span class="hint"><span data-th>กดปิดไฟ</span><span data-en>switch off</span></span>
+      </button>
+      <div class="sera"><img id="seraImg" src="img/sera-idle.webp" width="200" height="300" alt="เซระ ผู้ช่วย AI ของช่อง เป็นวิญญาณไฟสีม่วง / Sera, the channel's purple spirit-flame AI"></div>
+      <div class="sera-say" id="seraSay"><span data-th>ไลฟ์คืนนี้ไหมคะพี่</span><span data-en>Streaming tonight?</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="sec-head"><h2><span data-th>ผลงาน</span><span data-en>Work</span></h2></div>
+  <p class="lead" data-th>ทุกชิ้นเริ่มจากปัญหาที่เจอเองตอนทำไลฟ์ และใช้งานจริงกับช่อง Yami Kitsuro ภาพทั้งหมดแคปจากเครื่องจริง</p>
+  <p class="lead" data-en>Each one started as a problem I hit while streaming and is in real use on the Yami Kitsuro channel. Every screenshot is from my own machine.</p>
+
+  <article class="project" id="clipstudio">
+    <div>
+      <h3>ClipStudio</h3>
+      <p class="kind" data-th>ชุดแอปตัดคลิปจากไลฟ์ 4 ชั่วโมง</p><p class="kind" data-en>Cutting clips out of 4-hour streams</p>
+      <p data-th>ไล่ดูไลฟ์หลายชั่วโมงเพื่อหาช่วงเด็ดใช้เวลานานมาก เลยทำแอปแยกเป็นชุด แต่ละแอปทำงานเองได้และแชร์ข้อมูลผ่านโฟลเดอร์โปรเจกต์เดียวกัน</p>
+      <p data-en>Scrubbing hours of footage for highlights took forever, so I built separate apps that each work alone and share one project folder.</p>
+      <ul data-th>
+        <li><b>หาช่วงเด็ด:</b> รวมความดัง การเคลื่อนไหวบนจอ เสียงหัวเราะ คำพูด (Whisper) และการแยกเสียงผู้พูด แล้วจัดอันดับช่วงที่น่าตัด</li>
+        <li><b>ตัดต่อ:</b> ไทม์ไลน์หลายแทร็ก ซับสองสีตามคนพูด ซิงก์จังหวะเพลง เรนเดอร์ด้วยการ์ดจอ</li>
+        <li><b>ทำปก:</b> พิมพ์ชื่อเกมแล้วได้ปก 12 แบบในราว 1 นาที AI คิดคำ อ่านการจัดวางจากปก YouTube และคลิกตัดตัวละครด้วย SAM</li>
+      </ul>
+      <ul data-en>
+        <li><b>Finder:</b> combines loudness, on-screen motion, laughter, speech (Whisper) and speaker matching to rank moments worth clipping.</li>
+        <li><b>Editor:</b> multi-track timeline, two-colour subtitles by speaker, beat-synced edits, GPU rendering.</li>
+        <li><b>Cover maker:</b> type a game name and get 12 cover drafts in about a minute; AI writes the text, reads layouts from YouTube thumbnails and cuts characters out with SAM.</li>
+      </ul>
+      <ul class="stack"><li>Python</li><li>FFmpeg / NVENC</li><li>faster-whisper</li><li>OpenCV</li><li>SAM</li><li>Canvas / JS</li></ul>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/clipstudio-editor.jpg" width="1584" height="911" loading="lazy" alt="หน้าตัดต่อ ClipStudio: ไทม์ไลน์คลิปยาวจากไลฟ์ PEAK / ClipStudio editor timeline">
+        <figcaption><span data-th>ตัวตัดต่อ: คลิปยาวจากไลฟ์ PEAK มีบท ซับ เสียงพากย์ และเพลง</span><span data-en>Editor: a long cut of a PEAK stream with chapters, subtitles, voice-over and music</span></figcaption></figure>
+      <figure class="shot"><img src="img/clipstudio-covers.jpg" width="1584" height="911" loading="lazy" alt="แอปทำปก: ปก 12 แบบของเกม R.E.P.O. / Cover maker with 12 drafts">
+        <figcaption><span data-th>แอปทำปก: พิมพ์ "R.E.P.O." ครั้งเดียว ได้ 12 แบบ</span><span data-en>Cover maker: one game name in, 12 drafts out</span></figcaption></figure>
+      <div class="pair">
+        <figure class="shot"><img src="img/cover-volcano.jpg" width="1280" height="720" loading="lazy" alt="ปกคลิป ปีนจนถึงภูเขาไฟ / Volcano cover"><figcaption><span data-th>ปกที่ลง YouTube จริง</span><span data-en>Published YouTube cover</span></figcaption></figure>
+        <figure class="shot"><img src="img/cover-sacrifice.jpg" width="540" height="960" loading="lazy" alt="ปกคลิปสั้น ต้องมีคนเสียสละ / Shorts cover"><figcaption><span data-th>ปกคลิปสั้น</span><span data-en>Shorts cover</span></figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="project" id="sera">
+    <div>
+      <h3><span data-th>เซระ</span><span data-en>Sera</span></h3>
+      <p class="kind" data-th>ผู้ช่วย AI พูดไทย และตัวละครในไลฟ์</p><p class="kind" data-en>Thai-speaking AI companion and on-stream character</p>
+      <p data-th>อยากได้ผู้ช่วยที่คุยภาษาไทยได้เป็นธรรมชาติ จำเรื่องที่คุยได้ และขึ้นจอไลฟ์ได้ โดยไม่ต้องพึ่งบริการเสียเงิน</p>
+      <p data-en>I wanted an assistant that speaks natural Thai, remembers past conversations and appears on stream, without depending on paid services.</p>
+      <ul data-th>
+        <li>สมองหลักรันในเครื่อง มีความจำระยะยาว สลับไปใช้ AI บนคลาวด์ได้</li>
+        <li>เทรนเสียงพูดภาษาไทยเอง (VITS) ตัวละครขยับปากตามเสียงบนจอไลฟ์</li>
+        <li>ตอบคอมเมนต์และแปลภาษาให้คนดูต่างชาติระหว่างไลฟ์</li>
+        <li>แอปมือถือ Flutter สั่งงานคอมผ่าน Tailscale ป้องกันด้วย PIN และเก็บคีย์ด้วย Windows DPAPI</li>
+      </ul>
+      <ul data-en>
+        <li>The main brain runs locally with long-term memory and an optional cloud fallback.</li>
+        <li>Trained my own Thai voice (VITS); the character lip-syncs on stream.</li>
+        <li>Answers and translates comments for foreign viewers during a stream.</li>
+        <li>A Flutter phone app controls the PC over Tailscale with a PIN; keys are stored with Windows DPAPI.</li>
+      </ul>
+      <ul class="stack"><li>Python</li><li>Ollama</li><li>VITS / RVC</li><li>pywebview</li><li>Flutter</li><li>Tailscale</li></ul>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/sera-live.jpg" width="1000" height="648" loading="lazy" alt="หน้าไลฟ์ของแอปเซระ แปลคอมเมนต์ภาษาอังกฤษ / Sera's live panel translating a comment">
+        <figcaption><span data-th>โหมดไลฟ์: เซระร่างคำตอบ 2 แบบให้คอมเมนต์ภาษาอังกฤษ พร้อมคำแปล (ข้อมูลตัวอย่าง)</span><span data-en>Live mode: Sera drafts two replies to an English comment, with translations (sample data)</span></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="project" id="games">
+    <div>
+      <h3><span data-th>เกมและเครื่องมือทำเกม</span><span data-en>Games and game tools</span></h3>
+      <p class="kind" data-th>กำลังพัฒนา</p><p class="kind" data-en>In development</p>
+      <ul data-th>
+        <li><b>เกม 2.5D พิกเซลอาร์ต (Godot 4):</b> ตัวละคร 8 ทิศ ระบบต่อสู้มีจังหวะโดน หยุดภาพ และจอสั่น</li>
+        <li><b>Dungeon crawler 3D (Godot 4):</b> ระบบเวทและเอฟเฟกต์ภาพ</li>
+        <li><b>BoneRig:</b> โปรแกรมวางกระดูกตัวละคร 2D/2.5D/3D ข้อต่อหมุนได้ตามช่วงของร่างกายคนจริง เพราะโปรแกรมทั่วไปทำข้อมือบิดผิดทาง</li>
+      </ul>
+      <ul data-en>
+        <li><b>2.5D pixel-art game (Godot 4):</b> 8-direction characters; combat with hit windows, hit-stop and screen shake.</li>
+        <li><b>3D dungeon crawler (Godot 4):</b> spell system and visual effects.</li>
+        <li><b>BoneRig:</b> a 2D/2.5D/3D rigging tool whose joints rotate within real human ranges, because general tools kept twisting wrists the wrong way.</li>
+      </ul>
+      <ul class="stack"><li>Godot 4</li><li>GDScript</li><li>Electron</li><li>Three.js</li><li>PixelLab</li></ul>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/bonerig.jpg" width="1500" height="880" loading="lazy" alt="BoneRig หุ่นกระดูก 3D พร้อมจุดข้อต่อแยกสีตามชนิด / BoneRig 3D mannequin with colour-coded joints">
+        <figcaption><span data-th>BoneRig: สีของจุดข้อต่อบอกชนิดข้อต่อจริง เช่น ลูกกลมในเบ้า บานพับ</span><span data-en>BoneRig: joint colours show the real joint type, such as ball-and-socket or hinge</span></figcaption></figure>
+      <div class="foxrow"><div class="sprite" role="img" aria-label="ตัวละครจิ้งจอกเดิน / fox character walking"></div>
+        <p data-th>ตัวละครจิ้งจอกในเกม 2.5D: ท่าเดิน 6 เฟรม จาก 8 ทิศ</p><p data-en>The fox from the 2.5D game: a 6-frame walk, one of 8 directions</p></div>
+    </div>
+  </article>
+
+  <article class="project" id="tools">
+    <div>
+      <h3><span data-th>เครื่องมืออื่นๆ</span><span data-en>Other tools</span></h3>
+      <p class="kind" data-th>งานเล็กที่ใช้ทุกวัน</p><p class="kind" data-en>Small tools in daily use</p>
+      <ul class="stack"><li>Python</li><li>PowerShell</li><li>RVC</li><li>OBS</li></ul>
+    </div>
+    <div>
+      <ul data-th>
+        <li><b>AI Hub:</b> แดชบอร์ดดูการใช้ token ส่งงานย่อยให้ AI ในเครื่องเพื่อประหยัดค่าใช้จ่าย และห้องประชุมให้ AI หลายตัวเสนอและโต้แย้งวิธีทำก่อนเริ่ม</li>
+        <li><b>ไลฟ์ 2 แนวพร้อมกัน:</b> OBS ส่งแนวนอนไป YouTube และแนวตั้งไป TikTok พร้อมสคริปต์เปิดไลฟ์ที่ตั้งชื่อไฟล์อัดให้เอง</li>
+        <li><b>ศูนย์ควบคุม PC:</b> สถานะเซระ สตรีมเกมไปมือถือ และเครือข่าย Tailscale ในหน้าเดียว</li>
+        <li><b>แอปเปลี่ยนเสียงสด:</b> เอนจิน RVC สลับเสียงด้วยปุ่มลัด</li>
+      </ul>
+      <ul data-en>
+        <li><b>AI Hub:</b> a token-usage dashboard, a router that hands small jobs to local models to save cost, and a "meeting room" where several AIs debate an approach first.</li>
+        <li><b>Dual-format streaming:</b> OBS sends landscape to YouTube and portrait to TikTok, with a launcher that names the recording file.</li>
+        <li><b>PC control center:</b> Sera status, game streaming to the phone and the Tailscale network on one screen.</li>
+        <li><b>Live voice changer:</b> RVC engine, voices switched by hotkey.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="skills">
+  <h2><span data-th>ทักษะ</span><span data-en>Skills</span></h2>
+  <div class="skills" style="margin-top:24px">
+    <div><h3><span data-th>แอปและระบบ</span><span data-en>Apps and systems</span></h3>
+      <ul><li>Python</li><li>JavaScript, HTML/CSS</li><li>Flutter / Dart</li><li>Electron</li><li>PowerShell</li></ul></div>
+    <div><h3><span data-th>AI และเสียง</span><span data-en>AI and audio</span></h3>
+      <ul><li><span data-th>รันโมเดลภาษาในเครื่อง (Ollama)</span><span data-en>Local LLMs (Ollama)</span></li><li><span data-th>เทรนเสียงพูด (VITS, RVC)</span><span data-en>Voice training (VITS, RVC)</span></li><li><span data-th>ถอดเสียง (Whisper)</span><span data-en>Speech-to-text (Whisper)</span></li><li><span data-th>วิเคราะห์ภาพ (OpenCV, SAM)</span><span data-en>Vision (OpenCV, SAM)</span></li></ul></div>
+    <div><h3><span data-th>วิดีโอและเกม</span><span data-en>Video and games</span></h3>
+      <ul><li>FFmpeg</li><li>OBS</li><li>Godot 4</li><li>Three.js</li></ul></div>
+  </div>
+</section>
+
+<section id="approach">
+  <h2><span data-th>วิธีทำงาน</span><span data-en>How I work</span></h2>
+  <div class="how" style="margin-top:20px">
+    <p data-th>ผมสร้างของที่ตัวเองใช้จริง เลยรู้ทันทีว่าตรงไหนพัง และแก้จากการใช้งานจริง ระบบใหญ่แยกเป็นชิ้นเล็กที่ทำงานเองได้ คุยกันผ่านไฟล์ข้อมูลที่ชัดเจน เปลี่ยนชิ้นหนึ่งแล้วชิ้นอื่นไม่พังตาม</p>
+    <p data-th>ข้อมูลส่วนตัวและรหัสผ่านอยู่ในเครื่องเสมอ งานไหนทำในเครื่องได้จะทำในเครื่องก่อนส่งขึ้นคลาวด์</p>
+    <p data-en>I build things I actually use, so I find out quickly when something breaks and fix it from real use. Large systems are split into small parts that run alone and talk through clear data files, so changing one part doesn't break the rest.</p>
+    <p data-en>Private data and keys stay on my machine, and anything that can run locally runs locally first.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <h2><span data-th>ติดต่อ</span><span data-en>Contact</span></h2>
+  <p data-th>สนใจคุยเรื่องงาน ทักมาทางช่องทางด้านล่างได้เลย ชื่อจริงและเอกสารแจ้งเมื่อนัดคุยครับ รับงานประจำแบบ remote ฟรีแลนซ์ พาร์ทไทม์ หรือที่ชลบุรี</p>
+  <p data-en>For work, reach me on any channel below. I share my legal name and documents once we set up a call. Open to remote, freelance, part-time, or on-site in Chonburi.</p>
+  <div class="links">
+    <a class="btn ghost" href="https://www.youtube.com/@YamiKitsuro" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn ghost" href="https://www.tiktok.com/@yamikitsuro" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</footer>
+</div>
+
+<dialog id="zoom"><button type="button" id="zoomX">✕</button><img id="zoomImg" alt=""></dialog>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const btns=document.querySelectorAll(".lang button");
+  function setLang(l){ document.documentElement.lang=l; btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l))); try{ localStorage.setItem("lang",l); }catch(e){} }
+  btns.forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+  let saved=null; try{ saved=localStorage.getItem("lang"); }catch(e){}
+  setLang(saved||((navigator.language||"th").startsWith("th")?"th":"en"));
+
+  // lamp switch: off = moonlight, Sera reacts
+  const lamp=$("lamp"), say=$("seraSay"), img=$("seraImg");
+  lamp.addEventListener("click",()=>{ const off=document.documentElement.classList.toggle("off"); lamp.setAttribute("aria-pressed",String(!off));
+    lamp.querySelector(".hint").innerHTML=off?'<span data-th>กดเปิดไฟ</span><span data-en>switch on</span>':'<span data-th>กดปิดไฟ</span><span data-en>switch off</span>';
+    say.innerHTML=off?'<span data-th>มืดแล้ว เซระส่องไฟให้นะ</span><span data-en>Dark now. I’ll be your light.</span>':'<span data-th>ไลฟ์คืนนี้ไหมคะพี่</span><span data-en>Streaming tonight?</span>';
+    img.src=off?"img/sera-talk.webp":"img/sera-idle.webp"; });
+
+  // click a screenshot to see it full size
+  const dz=$("zoom"), zi=$("zoomImg");
+  document.querySelectorAll(".shot img").forEach(i=>i.addEventListener("click",()=>{ zi.src=i.src; zi.alt=i.alt; if(dz.showModal) dz.showModal(); }));
+  $("zoomX").addEventListener("click",()=>dz.close()); dz.addEventListener("click",e=>{ if(e.target===dz) dz.close(); });
+})();
+</script>
+
+</body>
+</html>
