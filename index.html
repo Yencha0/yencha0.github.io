@@ -28,9 +28,14 @@
   --display:"Kanit","IBM Plex Sans Thai",system-ui,sans-serif;
   --body:"IBM Plex Sans Thai",system-ui,sans-serif;
   --measure:64ch;
+  --cvpaper:#f4ecdd;    /* resume sheet under the lamp */
+  --cvink:#1b2132;
+  --cvdim:#5d6274;
+  --cvline:#ddd0b8;
+  --cvband:#18203a;     /* night-blue band on the sheet */
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{overflow-x:clip;background:var(--night);color:var(--paper);font:17px/1.7 var(--body);-webkit-font-smoothing:antialiased;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:var(--lamp);text-underline-offset:3px}
@@ -50,14 +55,14 @@ html[lang="en"] [data-en]{display:revert}
 /* ---------- hero: the lamp */
 .hero{position:relative;padding-block:56px 88px;isolation:isolate}
 .hero::before{ /* pool of lamp light */
-  content:"";position:absolute;z-index:-1;inset:-120px -40vw -40px -40vw;pointer-events:none;transition:opacity .6s;
+  content:"";position:absolute;z-index:-1;top:-120px;bottom:-40px;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;transition:opacity .6s;
   -webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent);
   background:
     radial-gradient(ellipse 34% 58% at 74% 14%, rgba(var(--glow),.30), rgba(var(--glow),.10) 45%, transparent 72%),
     conic-gradient(from 196deg at 74% 9%, transparent 0deg, rgba(var(--glow),.09) 14deg, rgba(var(--glow),.13) 34deg, rgba(var(--glow),.09) 54deg, transparent 68deg);
 }
 .hero::after{ /* moonlight, shown when the lamp is off */
-  content:"";position:absolute;z-index:-1;inset:-120px -40vw -40px -40vw;pointer-events:none;opacity:0;transition:opacity .6s;
+  content:"";position:absolute;z-index:-1;top:-120px;bottom:-40px;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;opacity:0;transition:opacity .6s;
   -webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent);
   background:radial-gradient(ellipse 40% 60% at 15% 0%, rgba(var(--moon),.16), transparent 70%);
 }
@@ -132,13 +137,46 @@ footer h2{font:700 32px var(--display);margin:0 0 8px}
 footer p{color:var(--dim);margin:0 0 22px;max-width:var(--measure)}
 .links{display:flex;gap:12px;flex-wrap:wrap}
 
+/* ---------- resume: a sheet laid on the desk, opened after the work */
+.reveal{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px dashed var(--edge);border-radius:14px;padding:22px 26px;
+  background:radial-gradient(ellipse 60% 120% at 85% 0%,rgba(var(--glow),.12),transparent 70%)}
+.reveal p{margin:0;color:var(--dim)}
+.reveal b{display:block;font:700 22px/1.3 var(--display);color:var(--paper);margin-bottom:2px}
+.cv{margin-top:28px;background:var(--cvpaper);color:var(--cvink);border-radius:6px;overflow:hidden;
+  box-shadow:0 -30px 90px -30px rgba(var(--glow),.55),0 30px 60px -20px #000;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}
+@media (prefers-reduced-motion:no-preference){ .cv.show{animation:lay .7s cubic-bezier(.2,.8,.2,1)} }
+@keyframes lay{from{transform:translateY(30px) rotate(-1.2deg);opacity:0}}
+.cv-side{background:var(--cvband);color:#e9e2d4;padding:34px 28px;display:flex;flex-direction:column;gap:26px}
+.cv-photo{width:min(220px,100%);aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:3px solid var(--lamp);align-self:center;
+  box-shadow:0 0 40px rgba(var(--glow),.35)}
+.cv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-side h4,.cv-main h4{font:700 15px var(--display);letter-spacing:.04em;margin:0 0 10px;color:var(--lamp)}
+.cv-main h4{color:#b26a12}
+.cv-side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.cv-side dt{color:#9aa3bd}
+.cv-side dd{margin:0;overflow-wrap:anywhere}
+.cv-side ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cv-side li{border:1px solid #39436a;border-radius:999px;padding:2px 11px;font-size:14px}
+.cv-main{padding:34px 36px;display:flex;flex-direction:column;gap:26px;min-width:0}
+.cv-name{font:800 clamp(30px,4vw,46px)/1.1 var(--display);margin:0;color:var(--cvink)}
+.cv-role{margin:6px 0 0;color:var(--cvdim)}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--cvline);display:grid;gap:14px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-25px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--cvpaper);border:3px solid var(--lamp)}
+.tl .yr{font:600 14px var(--display);color:#b26a12;font-variant-numeric:tabular-nums}
+.tl .what{font-weight:600}
+.tl .where{color:var(--cvdim);font-size:15px}
+.cv-note{font-size:14px;color:var(--cvdim);margin:0}
+
 dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw)}
 dialog::backdrop{background:rgba(5,7,12,.88)}
 dialog img{display:block;max-width:100%;max-height:88vh;border-radius:8px}
 dialog button{position:absolute;top:8px;right:8px;background:var(--wall);color:var(--paper);border:1px solid var(--edge);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
 
 @media (max-width:860px){
-  .hero-grid,.project{grid-template-columns:1fr}
+  .hero-grid,.project,.cv{grid-template-columns:1fr}
+  .cv-main{padding:26px 20px}
+  .cv-side{padding:26px 20px}
   .desk{height:260px;order:-1}
   .lamp{right:6%;transform:scale(.85);transform-origin:top right}
   .hero{padding-block:16px 56px}
@@ -291,6 +329,50 @@ dialog button{position:absolute;top:8px;right:8px;background:var(--wall);color:v
   </article>
 </section>
 
+<section id="resume">
+  <div class="reveal">
+    <p><b><span data-th>ดูผลงานจบแล้ว อยากรู้จักคนทำไหม</span><span data-en>Seen the work? Meet the person behind it</span></b>
+      <span data-th>ประวัติ การศึกษา และประสบการณ์ทำงาน</span><span data-en>Background, education and work history</span></p>
+    <button type="button" class="btn primary" id="openCv" aria-expanded="false" aria-controls="cv"><span data-th>เปิดเรซูเม่</span><span data-en>Open résumé</span></button>
+  </div>
+  <article class="cv" id="cv" hidden aria-label="เรซูเม่ / Résumé">
+    <aside class="cv-side">
+      <div class="cv-photo"><img src="img/photo.jpg" width="540" height="920" alt="ธีรรัฐ เลิศพุทธรักษ์ / Theerarat Lertphutthararak" loading="lazy"></div>
+      <div><h4><span data-th>ข้อมูลส่วนตัว</span><span data-en>Personal</span></h4>
+        <dl><dt><span data-th>วันเกิด</span><span data-en>Born</span></dt><dd><span data-th>1 มกราคม 2003</span><span data-en>1 January 2003</span></dd>
+          <dt><span data-th>อายุ</span><span data-en>Age</span></dt><dd>23</dd>
+          <dt><span data-th>เพศ</span><span data-en>Gender</span></dt><dd><span data-th>ชาย</span><span data-en>Male</span></dd>
+          <dt><span data-th>สัญชาติ</span><span data-en>Nationality</span></dt><dd><span data-th>ไทย</span><span data-en>Thai</span></dd></dl></div>
+      <div><h4><span data-th>ติดต่อ</span><span data-en>Contact</span></h4>
+        <dl><dt><span data-th>โทร</span><span data-en>Phone</span></dt><dd>+66 99 554 7775</dd>
+          <dt><span data-th>อีเมล</span><span data-en>Email</span></dt><dd>puff2356@gmail.com</dd>
+          <dt><span data-th>ที่อยู่</span><span data-en>Address</span></dt><dd><span data-th>159 ต.หน้าเมือง อ.เมือง จ.ฉะเชิงเทรา 24000</span><span data-en>159 Na Mueang, Mueang, Chachoengsao 24000</span></dd></dl></div>
+      <div><h4><span data-th>ความสามารถ</span><span data-en>Strengths</span></h4>
+        <ul><li><span data-th>คอมพิวเตอร์</span><span data-en>Computers</span></li><li>Python / AI</li><li><span data-th>ตัดต่อวิดีโอ</span><span data-en>Video editing</span></li><li><span data-th>ทำอาหาร</span><span data-en>Cooking</span></li><li><span data-th>บริการลูกค้า</span><span data-en>Customer service</span></li></ul></div>
+      <div><h4><span data-th>งานอดิเรก</span><span data-en>Hobbies</span></h4>
+        <ul><li><span data-th>คอมพิวเตอร์</span><span data-en>Computers</span></li><li><span data-th>หมากล้อม</span><span data-en>Go (board game)</span></li><li><span data-th>ตัดต่อวิดีโอ</span><span data-en>Video editing</span></li></ul></div>
+    </aside>
+    <div class="cv-main">
+      <div><h3 class="cv-name"><span data-th>ธีรรัฐ เลิศพุทธรักษ์</span><span data-en>Theerarat Lertphutthararak</span></h3>
+        <p class="cv-role"><span data-th>นักพัฒนา Python / AI และเกม · ช่อง Yami Kitsuro</span><span data-en>Python / AI and game developer · Yami Kitsuro channel</span></p></div>
+      <div><h4><span data-th>การศึกษา</span><span data-en>Education</span></h4>
+        <ol class="tl">
+          <li><div class="yr">2020–2025</div><div class="what"><span data-th>ปริญญาตรี</span><span data-en>Bachelor's degree</span></div><div class="where"><span data-th>มหาวิทยาลัยศรีปทุม ชลบุรี</span><span data-en>Sripatum University, Chonburi</span></div></li>
+          <li><div class="yr">2016–2019</div><div class="what"><span data-th>มัธยมปลาย – ปวช.</span><span data-en>Vocational certificate</span></div><div class="where"><span data-th>วิทยาลัยอาชีวศึกษาฉะเชิงเทรา</span><span data-en>Chachoengsao Vocational College</span></div></li>
+          <li><div class="yr">2013–2016</div><div class="what"><span data-th>มัธยมต้น</span><span data-en>Lower secondary</span></div><div class="where"><span data-th>เซนต์หลุยส์ ฉะเชิงเทรา</span><span data-en>St. Louis School, Chachoengsao</span></div></li>
+        </ol></div>
+      <div><h4><span data-th>ประสบการณ์ทำงาน</span><span data-en>Work experience</span></h4>
+        <ol class="tl">
+          <li><div class="yr">2026</div><div class="what"><span data-th>พนักงานพาร์ทไทม์</span><span data-en>Part-time staff</span></div><div class="where"><span data-th>ธนาคารกรุงไทย</span><span data-en>Krungthai Bank</span></div></li>
+          <li><div class="yr">2026</div><div class="what"><span data-th>พนักงานขาย</span><span data-en>Sales staff</span></div><div class="where"><span data-th>โฮมโปร</span><span data-en>HomePro</span></div></li>
+          <li><div class="yr">2025</div><div class="what"><span data-th>พนักงาน</span><span data-en>Store staff</span></div><div class="where">7-Eleven</div></li>
+          <li><div class="yr">2019</div><div class="what"><span data-th>ผู้ช่วยครัว</span><span data-en>Kitchen assistant</span></div><div class="where"><span data-th>โรงแรมเดอะชายน์ พัทยา</span><span data-en>The Shine Hotel, Pattaya</span></div></li>
+        </ol></div>
+      <p class="cv-note"><span data-th>ผลงานโปรแกรมทั้งหมดด้านบนทำเองในเวลาว่าง และใช้จริงกับช่อง Yami Kitsuro</span><span data-en>All the software above was built in my own time and runs on the Yami Kitsuro channel.</span></p>
+    </div>
+  </article>
+</section>
+
 <section id="skills">
   <h2><span data-th>ทักษะ</span><span data-en>Skills</span></h2>
   <div class="skills" style="margin-top:24px">
@@ -316,8 +398,8 @@ dialog button{position:absolute;top:8px;right:8px;background:var(--wall);color:v
 
 <footer id="contact">
   <h2><span data-th>ติดต่อ</span><span data-en>Contact</span></h2>
-  <p data-th>สนใจคุยเรื่องงาน ทักมาทางช่องทางด้านล่างได้เลย ชื่อจริงและเอกสารแจ้งเมื่อนัดคุยครับ รับงานประจำแบบ remote ฟรีแลนซ์ พาร์ทไทม์ หรือที่ชลบุรี</p>
-  <p data-en>For work, reach me on any channel below. I share my legal name and documents once we set up a call. Open to remote, freelance, part-time, or on-site in Chonburi.</p>
+  <p data-th>สนใจคุยเรื่องงาน อีเมล puff2356@gmail.com หรือโทร +66 99 554 7775 · รับงานประจำแบบ remote ฟรีแลนซ์ พาร์ทไทม์ หรือที่ชลบุรี/ฉะเชิงเทรา</p>
+  <p data-en>For work: puff2356@gmail.com or +66 99 554 7775. Open to remote, freelance, part-time, or on-site in Chonburi/Chachoengsao.</p>
   <div class="links">
     <a class="btn ghost" href="https://www.youtube.com/@YamiKitsuro" target="_blank" rel="noopener">YouTube</a>
     <a class="btn ghost" href="https://www.tiktok.com/@yamikitsuro" target="_blank" rel="noopener">TikTok</a>
@@ -342,6 +424,13 @@ dialog button{position:absolute;top:8px;right:8px;background:var(--wall);color:v
     lamp.querySelector(".hint").innerHTML=off?'<span data-th>กดเปิดไฟ</span><span data-en>switch on</span>':'<span data-th>กดปิดไฟ</span><span data-en>switch off</span>';
     say.innerHTML=off?'<span data-th>มืดแล้ว เซระส่องไฟให้นะ</span><span data-en>Dark now. I’ll be your light.</span>':'<span data-th>ไลฟ์คืนนี้ไหมคะพี่</span><span data-en>Streaming tonight?</span>';
     img.src=off?"img/sera-talk.webp":"img/sera-idle.webp"; });
+
+  // résumé opens only when asked, after the work
+  const ob=$("openCv"), cv=$("cv");
+  ob.addEventListener("click",()=>{ const open=cv.hidden; cv.hidden=!open; ob.setAttribute("aria-expanded",String(open));
+    ob.innerHTML=open?'<span data-th>ปิดเรซูเม่</span><span data-en>Close résumé</span>':'<span data-th>เปิดเรซูเม่</span><span data-en>Open résumé</span>';
+    if(open){ cv.classList.remove("show"); void cv.offsetWidth; cv.classList.add("show");
+      cv.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); } });
 
   // click a screenshot to see it full size
   const dz=$("zoom"), zi=$("zoomImg");
